@@ -2135,7 +2135,7 @@ function memberForm(member) {
   S.memberDraft[member.id] = draft;
 
   const nameInput = h('input', { type: 'text', value: member.name, placeholder: 'Navn' });
-  const emailInput = h('input', { type: 'email', value: member.email, placeholder: 'navn@organisation.dk' });
+  const emailInput = h('input', { type: 'email', value: member.email, placeholder: 'navn@example.com' });
   const titleInput = h('input', { type: 'text', value: member.job_title || '', placeholder: 'Fx. Systemkonsulent' });
 
   const deptSelect = h('select', { class: 'select' });

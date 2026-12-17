@@ -31,7 +31,7 @@ pege på en lille VPS i stedet (se nederst).
 **cPanel → Domains → Subdomains**
 
 - Subdomain: `inout`
-- Domain: `eksempel.dk`
+- Domain: `example.com`
 - Document Root: den mappe, appen skal ligge i — fx
   `public_html/inout.example.com`
 

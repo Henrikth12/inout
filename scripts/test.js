@@ -447,8 +447,8 @@ async function main() {
 
   const importCsv = [
     'Navn;Mailadresse;Stilling;Afdeling;Team;Rolle;Aktiv',
-    'Testperson Import;testperson@import.dk;Testleder;Eksempelorganisationen › Importtest › Underafdeling;Importteamet;Medarbejder;Ja',
-    'Testperson Import;testperson@import.dk;Ændret stilling;Eksempelorganisationen › Importtest › Underafdeling;Importteamet;Medarbejder;Ja',
+    'Testperson Import;testperson@example.com;Testleder;Eksempelorganisationen › Importtest › Underafdeling;Importteamet;Medarbejder;Ja',
+    'Testperson Import;testperson@example.com;Ændret stilling;Eksempelorganisationen › Importtest › Underafdeling;Importteamet;Medarbejder;Ja',
     'Uden Mailadresse;;Test;Nej',
   ].join('\r\n');
   const imported = await call('/api/admin/import', { method: 'POST', body: { csv: importCsv }, cookie: cookie2 });
@@ -466,12 +466,12 @@ async function main() {
   check('Rækker uden mailadresse meldes', (imported.data.errors || []).length === 1, JSON.stringify(imported.data.errors));
 
   const exportedAfter = await callText('/api/admin/members.csv', { cookie: cookie2 });
-  const importRow = (exportedAfter.text || '').split('\r\n').find((line) => line.includes('testperson@import.dk')) || '';
+  const importRow = (exportedAfter.text || '').split('\r\n').find((line) => line.includes('testperson@example.com')) || '';
   check('Hele afdelingsstien følger med', importRow.includes('Eksempelorganisationen › Importtest › Underafdeling'), importRow);
   check('Teamet følger med', importRow.includes('Importteamet'), importRow);
   check('Stillingen følger med den seneste værdi', importRow.includes('Ændret stilling'), importRow);
 
-  const commaImport = 'Navn,Mailadresse\nKomma Person,komma@import.dk\n';
+  const commaImport = 'Navn,Mailadresse\nKomma Person,komma@example.com\n';
   const commaResult = await call('/api/admin/import', { method: 'POST', body: { csv: commaImport }, cookie: cookie2 });
   check('Komma som skilletegn genkendes', commaResult.status === 200 && commaResult.data.created === 1, JSON.stringify(commaResult.data));
   const badImport = await call('/api/admin/import', { method: 'POST', body: { csv: 'Intet;Andet\n1;2\n' }, cookie: cookie2 });

@@ -14,8 +14,8 @@
 //
 // Miljøvariabler:
 //   INOUT_MAIL_TRANSPORT   "smtp" eller "graph" (valgfrit)
-//   INOUT_MAIL_FROM        Afsenderadresse, fx no-reply@eksempel.dk (påkrævet)
-//   INOUT_SMTP_HOST        fx mail.eksempel.dk
+//   INOUT_MAIL_FROM        Afsenderadresse, fx no-reply@example.com (påkrævet)
+//   INOUT_SMTP_HOST        fx mail.example.com
 //   INOUT_SMTP_PORT        587 (STARTTLS) eller 465 (TLS direkte)
 //   INOUT_SMTP_SECURE      "1" = krypteret direkte (port 465)
 //   INOUT_SMTP_USER        Bruger navn på mailkontoen

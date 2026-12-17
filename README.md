@@ -294,8 +294,8 @@ Variabel for længere og med vilje:
 
 | Variabel | Betydning |
 | --- | --- |
-| `AD_DOMAIN` | Domænet hentes fra, fx `eksempel.dk`. Udelades bruges domænet fra Azure-svaret. |
-| `AD_TEAM_MAP` | JSON med AD-gruppe -> team-id, fx `{"Team DIT-IT-udstyr": 33}`. |
+| `AD_DOMAIN` | Domænet hentes fra, fx `example.com`. Udelades bruges domænet fra Azure-svaret. |
+| `AD_TEAM_MAP` | JSON med AD-gruppe -> team-id, fx `{"Team Drift": 33}`. |
 | `AD_DEFAULT_TEAM_ID` | Team for medarbejdere uden gruppe. |
 | `AD_DEFAULT_DEPARTMENT_ID` | Afdeling for medarbejdere uden team. |
 | `AD_TEAM_OVERRIDE` | `1` = AD'en flytter medarbejdere, ellers bevares den manuelle placering. |
