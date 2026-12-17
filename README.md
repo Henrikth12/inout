@@ -410,7 +410,7 @@ SQLite i `data/inout.db` (WAL-tilstand). Tabeller:
 | `events` | Kalenderbegivenheder med titel, sted, start og slut |
 | `resources` | Bestillelige ressourcer (lokaler og udstyr) |
 | `bookings` | Bestillinger på ressourcer med tidsrum |
-| `settings` | Indstillinger, fx. opslag på login-siden, login-besked og `ad_last_sync` |
+| `settings` | Indstillinger, fx. login-besked, branding, modulvalg og `ad_last_sync` |
 | `password_resets` | Nulstillingskoder: token, hash af koden, salt, antal forsøg og udløb |
 
 Nuværende tilstand udledes af den seneste entry pr. medarbejder, så historikken kan
@@ -421,7 +421,8 @@ ikke tabes ved en fejl.
 | Metode | Sti | Beskrivelse |
 | --- | --- | --- |
 | GET | `/api/session` | Session og medarbejder |
-| GET | `/api/directory` | Opslag på login-siden (kun når administrator har slået det til) |
+| GET | `/api/branding` | Branding: organisationsnavn, afdelingsnavn, accentfarve, logo-URL og hvilke moduler der er slået til (offentlig) |
+| GET | `/api/branding/logo` | Det uploadede logo (offentlig) |
 | GET | `/api/login-notice` | Beskeden fra administrator til login-siden (offentlig — kræver ikke login) |
 | POST | `/api/login` | Login i to trin: mailadresse (svarer med "indtast dit kodeord"), så adgangskoden |
 | POST | `/api/password` | Sæt adgangskode — kun muligt, når kontoen endnu ikke har et |
@@ -458,6 +459,10 @@ ikke tabes ved en fejl.
 | GET | `/api/admin/members-template.csv` | Tom CSV-skabelon med eksempler (administrator) |
 | POST | `/api/admin/import` | Importer en CSV-fil med medarbejdere, afdelinger og teams (administrator) |
 | GET/POST/PATCH/DELETE | `/api/admin/...` | Afdelinger, teams, medarbejdere, statusser og indstillinger |
+| PATCH | `/api/admin/branding` | Sæt organisationsnavn, afdelingsnavn og accentfarve (administrator) |
+| POST | `/api/admin/branding/logo` | Upload et logo (administrator) |
+| DELETE | `/api/admin/branding/logo` | Fjern logoet igen (administrator) |
+| PATCH | `/api/admin/modules` | Slå Kalender, Ressourcer og/eller Beskeder til og fra (administrator) |
 
 ## Drift på en rigtig server
 
@@ -490,7 +495,7 @@ ikke tabes ved en fejl.
 `GET /health` svarer med version, starttidspunkt og proces-id:
 
 ```json
-{"ok":true,"service":"inout","version":"1.0.9","startedAt":"2026-12-16T16:04:00.000Z","pid":8123,"node":"v24.0.0","dataOutsideRoot":true}
+{"ok":true,"service":"inout","version":"1.0.11","startedAt":"2026-12-17T16:29:18.000Z","pid":8123,"node":"v24.0.0","dataOutsideRoot":true}
 ```
 
 `startedAt` og `pid` skifter, hver gang appen genstarter. Det er den eneste
