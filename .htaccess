@@ -1,0 +1,60 @@
+# In/Out — kildekoder og data må ikke kunne hentes direkte fra webserveren.
+# Appen selv serverer alt (statiske filer og API) gennem Node, så dette er
+# kun et sikkerhedsnet, hvis webserveren en gang skulle servere filer direkte.
+#
+# På LiteSpeed med "Setup Node.js App" (Passenger) skal denne fil ligge i
+# application root — altså i den mappe, hvor server.js ligger.
+#
+# To ting at vide om syntaksen:
+#  1. I per-directory kontekst (.htaccess) kan webserveren matche stien både
+#     med og uden det ledende skråsteg, alt efter konfigurationen. Derfor
+#     står der "^/?" — så reglen fanger begge dele. (En tidligere udgave
+#     skrev "^(server|db|...)\.js$" uden skråsteg, og reglerne fangede
+#     ingenting, fordi stien kom med skråsteg.)
+#  2. (?i) inline gør reglerne case-ufølsomme. Uden det slap f.eks. /deplOy.md
+#     igennem på et case-insensitive filsystem (Windows).
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Serverens egen kode
+  RewriteRule "(?i)^/?(server|db|csv|auth|shortcuts|branding|mailer|status-colors)\.js$" "-" [F]
+  # Database, session-nøgle og uploadede avatarer
+  RewriteRule "(?i)^/?data/" "-" [F]
+  # Scripts og den rå HTML-fil
+  RewriteRule "(?i)^/?scripts/" "-" [F]
+  RewriteRule "(?i)^/?public/" "-" [F]
+  # Pakkefiler og repository-stumper
+  RewriteRule "(?i)^/?(package\.json|readme\.md|deploy\.md|releases\.md|\.gitignore)$" "-" [F]
+  RewriteRule "(?i)^/?\.(ht|git|env)" "-" [F]
+  # Mapper, der ellers ville vises som en filliste
+  RewriteRule "(?i)^/?(data|scripts|public)/?$" "-" [F]
+</IfModule>
+
+# Samme som ovenfor, men med et andet modul. Tages kun i brug, hvis
+# mod_rewrite ikke findes — og kun for de filer, der skal skjules.
+<IfModule mod_authz_core.c>
+  <FilesMatch "(?i)^(server|db|csv|auth|shortcuts|branding|mailer|status-colors)\.js$">
+    Require all denied
+  </FilesMatch>
+  <FilesMatch "(?i)^(package\.json|readme\.md|deploy\.md|releases\.md|\.gitignore)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+# Reserve, hvis mod_rewrite ikke er tilgængelig. Bemærk at RedirectMatch
+# matcher den fulde sti med skråsteg, og at den ikke tager [NC]-flag — det
+# giver "Redirect URL not valid for this status" sammen med en ren statuskode.
+<IfModule mod_alias.c>
+  RedirectMatch 403 ^/(server|db|csv|auth|shortcuts|branding|mailer|status-colors)\.js$
+  RedirectMatch 403 ^/scripts/
+  RedirectMatch 403 ^/public/
+  RedirectMatch 403 ^/data/
+  RedirectMatch 403 ^/(package\.json|README\.md|DEPLOY\.md|RELEASES\.md|\.gitignore)$
+  RedirectMatch 403 ^/\.(ht|git|env)
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "same-origin"
+</IfModule>

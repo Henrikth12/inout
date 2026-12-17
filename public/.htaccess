@@ -1,0 +1,14 @@
+# In/Out — lokal Apache/Laragon-proxy til Node-serveren.
+#
+# Denne regel gælder KUN den lokale udviklingsmaskine (Laragon). På webhosten
+# kører Node gennem Passenger/LiteSpeed, og port 8090 findes ikke — derfor er
+# reglen betinget af værtsnavnet, så den er død kode på webhosten.
+#
+# Bemærk: webhosten skal have application root (den mappe, hvor server.js
+# ligger) som document root — ikke public/. Se DEPLOY.md.
+
+RewriteEngine On
+
+RewriteCond %{HTTP_HOST} ^(?:[a-z0-9-]+\.)?inout\.test$ [NC]
+RewriteBase /
+RewriteRule ^/(.*)$ http://127.0.0.1:8090/$1 [P,L]

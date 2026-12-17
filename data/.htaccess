@@ -1,0 +1,15 @@
+# Alt i denne mappe er privat: database, session-nøgle og uploadede avatarer.
+# Ligger mappen i application root (altså også i document root), blokerer
+# denne fil, at webserveren serverer den direkte.
+#
+# Bemærk: det bedste beskyttelse er INOUT_DATA_DIR, så mappen slet ikke
+# ligger i webserverens rækkevidde.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule "^" "-" [F]
+</IfModule>
+
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>

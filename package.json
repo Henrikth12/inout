@@ -1,0 +1,19 @@
+{
+  "name": "inout",
+  "version": "1.0.11",
+  "private": true,
+  "description": "In/Out — tjek ind og ud for teams og afdelinger. Kan bruges af enhver organisation.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js",
+    "reset": "node scripts/reset.js",
+    "test": "node scripts/test.js",
+    "cleanup": "node scripts/cleanup.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,13 @@
+# Bash-scriptet og .htaccess skal have LF, ellers kører de ikke på en
+# Linux-server (og bash på Windows brokker på \r).
+*.sh text eol=lf
+.htaccess text eol=lf
+*.htaccess text eol=lf
+
+# Billeder skal ikke røres.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
