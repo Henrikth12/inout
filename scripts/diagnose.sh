@@ -31,12 +31,45 @@ done
   echo
   echo "=== den kørende app på webhosten ==="
   echo "(dataOutsideRoot: true = databasen ligger uden for document root — det er det, vi vil have)"
-  curl -s --max-time 15 "${APP_URL}/health" 2>&1
+  echo -n "HTTP-status: "
+  curl -s -o /tmp/inout-health.$$ -w '%{http_code}\n' --max-time 15 "${APP_URL}/health" 2>&1
+  echo "svar:"
+  head -c 600 /tmp/inout-health.$$ 2>/dev/null
   echo
+  rm -f /tmp/inout-health.$$
+  echo
+  echo "(404 = webserveren har ikke koblet appen på. Genstart appen i cPanel.)"
+  echo
+  echo
+  echo "=== hvilke variabler er sat i denne shell? ==="
+  echo "(cPanel sætter dem, når appen starter — sammenlign med loggen nedenfor)"
+  for v in INOUT_ADMIN_EMAIL INOUT_ADMIN_CODE COOKIE_SECURE INOUT_DATA_DIR \
+           INOUT_MAIL_FROM INOUT_MAIL_TRANSPORT INOUT_APP_URL \
+           INOUT_SMTP_HOST INOUT_SMTP_PORT INOUT_SMTP_USER INOUT_SMTP_PASSWORD; do
+    val="${!v}"
+    if [ -z "$val" ]; then
+      echo "  $v = TOM"
+    else
+      # Værdien skrives aldrig ud — kun om den er sat.
+      echo "  $v = sat"
+    fi
+  done
+  echo
+  echo "=== nodevenv og lock-filer ==="
+  echo "(en gammel .lock kan få lsnode til at give op — så dør appen med 404)"
+  for d in "$HOME"/nodevenv/*/; do
+    [ -d "$d" ] || continue
+    echo "--- $d ---"
+    ls -la "$d" 2>&1 | head -12
+  done
   echo
   echo "=== appens egen opsætning (fra loggen) ==="
   echo "(det fortæller, hvilke variabler appen faktisk ser — aldrig passwords)"
   grep -hE "^\[inout\] (Data-mappe|Opsætning|Admin-konto|Opsættelseskode)" stderr.log 2>/dev/null | tail -8
+  echo
+  echo "=== hvornår blev logfilerne sidst rørt? ==="
+  ls -la --time-style=long-iso stderr.log stdout.log passenger.log 2>&1
+  echo "(er tidsstemplet ældre end filerne i application root, er appen ikke startet siden upload)"
   echo
   echo "=== indhold af application root ==="
   ls -la
